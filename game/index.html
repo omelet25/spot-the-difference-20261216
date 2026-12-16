@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Lane — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div id="brand">
+      <h1>Lantern Lane</h1>
+      <p id="sceneLabel">Scene 1 of 6 · Dusk Lane</p>
+    </div>
+    <div id="counterBox" aria-live="polite">
+      <span id="counterNumber">10</span>
+      <span id="counterWord">LEFT TO FIND</span>
+    </div>
+    <div id="scoreBox">
+      <div class="stat"><span class="statLabel">SCORE</span><strong id="scoreValue">0</strong></div>
+      <div class="stat"><span class="statLabel">COMBO</span><strong id="comboValue">×0</strong></div>
+      <div class="stat"><span class="statLabel">TIME</span><strong id="timeValue">2:30</strong></div>
+    </div>
+    <nav id="buttons">
+      <button id="hintButton" type="button">Hint · 3</button>
+      <button id="pauseButton" type="button">Pause</button>
+      <button id="restartButton" type="button">Restart</button>
+      <button id="soundButton" type="button">Sound on</button>
+    </nav>
+  </header>
+  <div id="timeTrack"><div id="timeBar"></div></div>
+  <section id="panels">
+    <figure class="panelFrame">
+      <figcaption>PICTURE A</figcaption>
+      <canvas id="panelA" width="1120" height="840" tabindex="0" aria-label="Picture A. Click a difference, or move the ring with arrow keys and press Space."></canvas>
+    </figure>
+    <figure class="panelFrame">
+      <figcaption>PICTURE B</figcaption>
+      <canvas id="panelB" width="1120" height="840" tabindex="0" aria-label="Picture B. Click a difference, or move the ring with arrow keys and press Space."></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <h2 id="overlayTitle">Scene clear!</h2>
+      <p id="overlayText"></p>
+      <button id="overlayButton" type="button">Next scene</button>
+    </div>
+  </section>
+  <footer id="helpBar">
+    <span id="message">Click either picture where they differ.</span>
+    <span id="keys">Arrows / WASD move ring · Space mark · Tab switch picture · H hint · P pause</span>
+  </footer>
+</main>
+<script type="module" src="js/game-play.js"></script>
+</body>
+</html>
