@@ -1,0 +1,141 @@
+/* Lantern Lane layout: big twin panels, a loud counter, thin help bar. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background: radial-gradient(1200px 700px at 50% -10%, #3b2d5e 0%, #1d1836 55%, #120e26 100%);
+  color: #fff7e6;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  overflow: hidden;
+}
+#stage {
+  width: min(1280px, 100vw);
+  margin: 0 auto;
+  padding: 10px 14px 8px;
+}
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 78px;
+}
+#brand { min-width: 230px; }
+#brand h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 0.5px;
+  color: #ffd98a;
+  text-shadow: 0 2px 0 #7a3b12;
+  white-space: nowrap;
+}
+#sceneLabel { margin: 2px 0 0; font-size: 17px; font-weight: 700; color: #cfc6ff; white-space: nowrap; }
+#counterBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffcf4d;
+  color: #3a1c00;
+  border: 4px solid #fff3cf;
+  border-radius: 18px;
+  padding: 4px 18px 4px 14px;
+  box-shadow: 0 4px 0 #9a5b00;
+}
+#counterNumber { font-size: 52px; font-weight: 900; line-height: 1; min-width: 62px; text-align: center; }
+#counterWord { font-size: 16px; font-weight: 900; line-height: 1.15; max-width: 74px; }
+#scoreBox { display: flex; gap: 16px; margin-left: auto; }
+.stat { text-align: center; min-width: 74px; }
+.statLabel { display: block; font-size: 13px; font-weight: 900; letter-spacing: 2px; color: #b9aef2; }
+.stat strong { font-size: 32px; line-height: 1.1; color: #ffffff; }
+#timeValue.danger { color: #ff6b6b; }
+#buttons { display: flex; flex-direction: column; gap: 5px; }
+#buttons button, #overlayButton {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  color: #241547;
+  background: #ffe9b0;
+  border: 3px solid #fff7e6;
+  border-radius: 12px;
+  padding: 3px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#buttons { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; max-width: 300px; }
+#buttons button:hover, #overlayButton:hover { background: #ffffff; }
+#buttons button:disabled { opacity: 0.45; cursor: default; }
+#timeTrack {
+  height: 14px;
+  border-radius: 8px;
+  background: #0d0a1f;
+  border: 2px solid #574b8f;
+  overflow: hidden;
+  margin: 4px 0 8px;
+}
+#timeBar { height: 100%; width: 100%; background: linear-gradient(90deg, #38d39f, #ffd94d); border-radius: 6px; }
+#timeBar.low { background: linear-gradient(90deg, #ff5a5a, #ff9a3d); }
+#panels {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+.panelFrame { margin: 0; position: relative; flex: 1 1 0; max-width: 614px; }
+.panelFrame figcaption {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  z-index: 2;
+  background: rgba(18, 12, 44, 0.82);
+  color: #ffd98a;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.panelFrame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 5px solid #f4e3bb;
+  border-radius: 14px;
+  background: #2a2350;
+  cursor: crosshair;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.panelFrame canvas:focus { outline: 4px solid #57e6ff; outline-offset: 2px; }
+#overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(16, 10, 40, 0.55);
+  border-radius: 14px;
+  text-align: center;
+}
+#overlay[hidden] { display: none; }
+#overlayTitle { margin: 0; font-size: 56px; color: #ffd94d; text-shadow: 0 3px 0 #7a3b12; }
+#overlayText { margin: 0; font-size: 22px; font-weight: 700; color: #ffffff; max-width: 640px; }
+#overlayButton { font-size: 24px; padding: 10px 34px; border-radius: 16px; }
+#helpBar {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 8px 4px 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+#message { color: #ffe9b0; }
+#keys { color: #b9aef2; white-space: nowrap; }
+@media (max-width: 980px) {
+  #brand { min-width: 0; }
+  #brand h1 { font-size: 24px; }
+  #keys { display: none; }
+  .stat { min-width: 56px; }
+  .stat strong { font-size: 24px; }
+}
